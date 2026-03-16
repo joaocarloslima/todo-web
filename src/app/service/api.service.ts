@@ -25,4 +25,8 @@ export class ApiService{
   postTodo(todo: TodoPostRequest): Observable<TodoPostRequest> {
     return this.http.post<TodoPostRequest>(this.baseUrl, todo)
   }
+
+  markTodoAsCompleted(id: number): Observable<Todo> {
+    return this.http.put<Todo>(`${this.baseUrl}/${id}/complete`, {})
+  }
 }
