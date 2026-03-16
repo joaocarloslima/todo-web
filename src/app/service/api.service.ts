@@ -8,6 +8,11 @@ export interface Todo {
   completed: boolean;
 }
 
+export interface TodoPostRequest{
+  description: string | null;
+  completed: boolean | null;
+}
+
 @Injectable({providedIn: 'root'})
 export class ApiService{
   private http = inject(HttpClient);
@@ -17,7 +22,7 @@ export class ApiService{
     return this.http.get<Todo[]>(this.baseUrl)
   }
 
-  //postTodo(todo: Todo): Observable<Todo> {
-    // para próxima aula
-  //}
+  postTodo(todo: TodoPostRequest): Observable<TodoPostRequest> {
+    return this.http.post<TodoPostRequest>(this.baseUrl, todo)
+  }
 }
