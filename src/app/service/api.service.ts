@@ -16,17 +16,21 @@ export interface TodoPostRequest{
 @Injectable({providedIn: 'root'})
 export class ApiService{
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8080/todos';
+  private baseUrl = 'http://localhost:8080';
 
   getTodos(): Observable<Todo[]>   {
-    return this.http.get<Todo[]>(this.baseUrl)
+    return this.http.get<Todo[]>(this.baseUrl + '/todos')
   }
 
   postTodo(todo: TodoPostRequest): Observable<TodoPostRequest> {
-    return this.http.post<TodoPostRequest>(this.baseUrl, todo)
+    return this.http.post<TodoPostRequest>(this.baseUrl + '/todos', todo)
   }
 
   markTodoAsCompleted(id: number): Observable<Todo> {
-    return this.http.put<Todo>(`${this.baseUrl}/${id}/complete`, {})
+    return this.http.put<Todo>(`${this.baseUrl}/todos/${id}/complete`, {})
+  }
+
+  login(username: string | null, password: string | null): Observable<{ token: string }> {
+    return this.http.post<{ token: string }>(`${this.baseUrl}/login`, { username, password })
   }
 }
